@@ -1,5 +1,6 @@
 import React from 'react';
-import AboutImage from '../assets/images/Hero.jpg'; // Replace with your about page image
+import AboutImg from '../assets/images/hero1.jpg'; 
+import AboutImage from '../assets/images/Hero.jpg'; 
 import { Mail, Phone, MapPin } from 'lucide-react';
 
 const About = () => {
@@ -9,7 +10,7 @@ const About = () => {
       <div
         className="relative min-h-[80vh] flex items-center"
         style={{
-          backgroundImage: `url(${AboutImage})`,
+          backgroundImage: `url(${AboutImg})`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
           backgroundRepeat: 'no-repeat',
@@ -128,21 +129,21 @@ const About = () => {
                 <Mail className="h-6 w-6" />
               </div>
               <h3 className="text-lg font-medium text-gray-900 mb-1">Email Us</h3>
-              <p className="text-gray-600">support@brandhunt.net</p>
+              <p className="text-gray-600">Sales@brandhunt.ae</p>
             </div>
             <div className="flex flex-col items-center text-center">
               <div className="bg-secondary rounded-full p-3 mb-4 text-white">
                 <Phone className="h-6 w-6" />
               </div>
               <h3 className="text-lg font-medium text-gray-900 mb-1">Call Us</h3>
-              <p className="text-gray-600">(+0885) - 2345 6789</p>
+              <p className="text-gray-600">00971508442283</p>
             </div>
             <div className="flex flex-col items-center text-center">
               <div className="bg-secondary rounded-full p-3 mb-4 text-white">
                 <MapPin className="h-6 w-6" />
               </div>
               <h3 className="text-lg font-medium text-gray-900 mb-1">Visit Us</h3>
-              <p className="text-gray-600">Business Bay, Dubai, UAE</p>
+              <p className="text-gray-600">V09 Russian Cluster international City, Dubai, UAE</p>
             </div>
           </div>
         </div>

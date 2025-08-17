@@ -9,7 +9,7 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           {/* Company Info */}
           <div>
-            <h3 className="text-2xl font-bold mb-4">Brand Hunt</h3>
+            <h3 className="text-2xl font-bold mb-4 text-secondary">Brand Hunt</h3>
             <p className="text-gray-400 mb-6">
               BRAND HUNT TECHNICAL SERVICES L.L.C delivers high-quality, reliable solutions for residential and commercial spaces across the UAE.
             </p>
@@ -82,21 +82,21 @@ const Footer = () => {
             <ul className="space-y-4">
               <li className="flex items-start">
                 <MapPin className="h-5 w-5 text-secondary mt-1 mr-3 flex-shrink-0" />
-                <span className="text-gray-400">Business Bay, Dubai, UAE</span>
+                <span className="text-gray-400">V09 Russian Cluster international City, Dubai, UAE</span>
               </li>
               <li className="flex items-start">
                 <Mail className="h-5 w-5 text-secondary mt-1 mr-3 flex-shrink-0" />
                 <div>
-                  <a href="mailto:support@brandhunt.net" className="text-gray-400 hover:text-secondary transition-colors block">
-                    ubaidurrahman0@gmail.com </a>
+                  <a href="mailto:Sales@brandhunt.ae" className="text-gray-400 hover:text-secondary transition-colors block">
+                    Sales@brandhunt.ae </a>
                   
                 </div>
               </li>
               <li className="flex items-start">
                 <Phone className="h-5 w-5 text-secondary mt-1 mr-3 flex-shrink-0" />
                 <div>
-                  <a href="tel:+088523456789" className="text-gray-400 hover:text-secondary transition-colors block">
-                    +971-55-1010224
+                  <a href="tel:+00971508442283" className="text-gray-400 hover:text-secondary transition-colors block">
+                    00971508442283
                   </a>
 
                 </div>

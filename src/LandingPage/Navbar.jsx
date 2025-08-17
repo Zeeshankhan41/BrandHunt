@@ -167,11 +167,14 @@ const Navbar = () => {
           <div className="flex items-center space-x-6">
             <div className="flex items-center space-x-2">
               <Mail size={16} />
-              <span className="text-sm">ubaidurrahman0@gmail.com</span>
+                <a href="mailto:Sales@brandhunt.ae" className="text-sm text-white hover:underline">
+    Sales@brandhunt.ae
+  </a>
             </div>
             <div className="flex items-center space-x-2">
               <Phone size={16} />
-              <span className="text-sm">+971-55-1010224</span>
+              <a href="tel:+00971508442283" className="text-sm text-white hover:underline">
+    00971508442283</a>
             </div>
           </div>
 

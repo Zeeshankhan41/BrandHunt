@@ -83,36 +83,39 @@
 // };
 
 // export default Product;
-
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import productList from '../data/ProductList';
 import { motion } from 'framer-motion';
 
 const Product = () => {
+  const navigate = useNavigate();
+
   // Animation configuration
   const container = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
       transition: {
+        staggerChildren: 0.1,
         when: "beforeChildren"
       }
     }
   };
 
-  const item = (index) => ({
+  const item = {
     hidden: { opacity: 0, y: 20 },
     visible: {
       opacity: 1,
       y: 0,
-      transition: {
-        duration: 0.9,
-        delay: index * 0.4 
-      }
+      transition: { duration: 0.5 }
     }
-  });
+  };
+
+  const handleViewAll = () => {
+    navigate('/services'); // Navigate to services page
+  };
 
   return (
     <section className="py-12 sm:py-16 px-4 sm:px-6 md:px-20 bg-gray-100">
@@ -150,13 +153,13 @@ const Product = () => {
       </style>
 
       <div className="max-w-7xl mx-auto">
-        {/* Header - unchanged */}
+        {/* Header */}
         <div className="text-center mb-10 sm:mb-12">
           <h2 className="text-3xl sm:text-4xl font-bold text-gray-800 mb-4 font-roboto">Our Services</h2>
           <div className="w-16 sm:w-24 h-1 bg-secondary mx-auto"></div>
         </div>
 
-        {/* Product Cards with true sequential animation */}
+        {/* Product Cards */}
         <motion.div 
           className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6"
           variants={container}
@@ -167,8 +170,7 @@ const Product = () => {
           {productList.map((product, index) => (
             <motion.div
               key={product.id}
-              variants={item(index)}
-              custom={index}
+              variants={item}
             >
               <Link
                 to={`/products/${product.slug}`}
@@ -192,14 +194,21 @@ const Product = () => {
           ))}
         </motion.div>
 
-        {/* Button - unchanged */}
-        <div className="text-center mt-10 sm:mt-16">
+        {/* View All Button */}
+        <motion.div 
+          className="text-center mt-10 sm:mt-16"
+          variants={item}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+        >
           <button
+            onClick={handleViewAll}
             className="bg-secondary text-white px-6 sm:px-8 py-2 sm:py-3 rounded-lg font-semibold text-sm sm:text-base transition-all duration-300 hover:bg-secondary/45 font-roboto"
           >
-            View All Products
+            View All Services
           </button>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

@@ -46,7 +46,7 @@ const Contact = () => {
   return (
     <div className="bg-gray-50">
       {/* Hero Section */}
-      <div className=" relative bg-secondary/70 py-20">
+      <div className="relative bg-secondary/70 py-20">
         <div className="absolute inset-0 z-0"></div>
         <div className="max-w-7xl mx-auto px-6 text-center relative z-10">
           <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl">
@@ -191,7 +191,7 @@ const Contact = () => {
                 </div>
                 <div className="ml-4">
                   <h3 className="text-lg font-medium text-gray-900">Email Us</h3>
-                  <p className="text-gray-600">ubaidurrahman0@gmail.com</p>
+                  <p className="text-gray-600">Sales@brandhunt.ae</p>
                 </div>
               </div>
               
@@ -201,7 +201,7 @@ const Contact = () => {
                 </div>
                 <div className="ml-4">
                   <h3 className="text-lg font-medium text-gray-900">Call Us</h3>
-                  <p className="text-gray-600">+971-55-1010224</p>
+                  <p className="text-gray-600">00971508442283</p>
                 </div>
               </div>
               
@@ -211,7 +211,7 @@ const Contact = () => {
                 </div>
                 <div className="ml-4">
                   <h3 className="text-lg font-medium text-gray-900">Visit Us</h3>
-                  <p className="text-gray-600">Business Bay</p>
+                  <p className="text-gray-600">V09 Russian Cluster, International City</p>
                   <p className="text-gray-600">Dubai, United Arab Emirates</p>
                 </div>
               </div>
@@ -240,7 +240,7 @@ const Contact = () => {
               <p className="text-gray-600 mb-4">
                 For urgent technical service needs outside business hours, please call our emergency hotline:
               </p>
-              <p className="text-secondary font-bold">+971-55-1010224</p>
+              <a href='tel:00971508442283' className="text-secondary font-bold">00971508442283</a>
             </div>
           </div>
         </div>
@@ -253,7 +253,7 @@ const Contact = () => {
           <div className="rounded-xl overflow-hidden shadow-xl">
             <iframe
               title="Brand Hunt Location"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3609.238038015782!2d55.27037641536442!3d25.19783798388182!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f43348a67e24b%3A0xff45e502e1ceb7e2!2sBurj%20Khalifa!5e0!3m2!1sen!2sae!4v1620000000000!5m2!1sen!2sae"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3610.093541857839!2d55.40091531536389!3d25.169242783888783!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f61bc5051fa1d%3A0x9e83e9b5590ecbb5!2sBrand%20Hunt%20Technical%20Services%20LLC!5e0!3m2!1sen!2sae!4v1718900000000!5m2!1sen!2sae"
               width="100%"
               height="450"
               style={{ border: 0 }}

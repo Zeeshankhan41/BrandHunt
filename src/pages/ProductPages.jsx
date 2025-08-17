@@ -140,12 +140,12 @@ const ProductPage = () => {
   // Animation variants for framer-motion
   const imageVariants = {
     hidden: { opacity: 0, x: -50 },
-    visible: { opacity: 1, x: 0, transition: { duration: 0.6 } }
+    visible: { opacity: 1, x: 0, transition: { duration: 0.7 } }
   };
 
   const textVariants = {
     hidden: { opacity: 0, x: 50 },
-    visible: { opacity: 1, x: 0, transition: { duration: 0.6 } }
+    visible: { opacity: 1, x: 0, transition: { duration: 0.7 } }
   };
 
   const itemVariants = {
@@ -240,63 +240,75 @@ const ProductPage = () => {
       )}
 
       {/* Sections */}
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 pb-12 sm:pb-20">
-        {product.sections?.map((section, idx) => (
-          <motion.div 
-            key={idx} 
-            className="mb-12 sm:mb-16"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true, margin: "-50px" }}
+<div className="max-w-6xl mx-auto px-4 sm:px-6 pb-12 sm:pb-20">
+  <motion.div
+    initial="hidden"
+    whileInView="visible"
+    viewport={{ once: true, margin: "-50px" }}
+    variants={{
+      visible: { transition: { staggerChildren: 0.3 } }, 
+    }}
+  >
+    {product.sections?.map((section, idx) => (
+      <motion.div 
+        key={idx} 
+        className="mb-12 sm:mb-16"
+        variants={{
+          hidden: { opacity: 0, y: 30 },
+          visible: { opacity: 1, y: 0, transition: { duration: 0.6 } },
+        }}
+      >
+        <h2 className="text-xl sm:text-2xl font-bold text-center font-roboto text-gray-800 mb-6 mt-6">
+          {section.heading}
+        </h2>
+        <p className="text-base sm:text-lg text-gray-800 font-roboto mx-auto mb-6">
+          {section.sectionDescription}
+        </p>
+        <div className="flex justify-center">
+          <motion.div
+            className={`grid gap-4 sm:gap-6 justify-items-center ${
+              section.items.length === 1
+                ? 'grid-cols-1'
+                : section.items.length === 2
+                ? 'grid-cols-1 sm:grid-cols-2'
+                : 'grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4'
+            }`}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={{
+              visible: { transition: { staggerChildren: 0.15 } }, // items also stagger
+            }}
           >
-            <h2 className="text-xl sm:text-2xl font-bold text-center font-roboto text-gray-800 mb-6 mt-6">
-              {section.heading}
-            </h2>
-            <p className="text-base sm:text-lg text-gray-800 font-roboto mx-auto mb-6">
-              {section.sectionDescription}
-            </p>
-            <div className="flex justify-center">
-              <motion.div
-                className={`grid gap-4 sm:gap-6 justify-items-center ${
-                  section.items.length === 1
-                    ? 'grid-cols-1'
-                    : section.items.length === 2
-                    ? 'grid-cols-1 sm:grid-cols-2'
-                    : 'grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4'
-                }`}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
+            {section.items.map((item, i) => (
+              <motion.div 
+                key={i} 
+                className="flex flex-col items-center text-center"
                 variants={{
-                  visible: { transition: { staggerChildren: 0.1 } }
+                  hidden: { opacity: 0, y: 20 },
+                  visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
                 }}
               >
-                {section.items.map((item, i) => (
-                  <motion.div 
-                    key={i} 
-                    className="flex flex-col items-center text-center"
-                    variants={itemVariants}
-                    transition={{ duration: 0.4 }}
-                  >
-                    <img
-                      src={item.image}
-                      alt={item.label}
-                      className="w-full max-w-[20rem] h-48 object-cover rounded-lg shadow-md"
-                    />
-                    <p className="mt-3 text-base sm:text-lg font-semibold font-roboto text-gray-800">
-                      {item.label}
-                    </p>
-                    <p className="mt-1 text-sm text-gray-600 font-roboto">
-                      {item.description}
-                    </p>
-                  </motion.div>
-                ))}
+                <img
+                  src={item.image}
+                  alt={item.label}
+                  className="w-full max-w-[20rem] h-48 object-cover rounded-lg shadow-md"
+                />
+                <p className="mt-3 text-base sm:text-lg font-semibold font-roboto text-gray-800">
+                  {item.label}
+                </p>
+                <p className="mt-1 text-sm text-gray-600 font-roboto">
+                  {item.description}
+                </p>
               </motion.div>
-            </div>
+            ))}
           </motion.div>
-        ))}
-      </div>
+        </div>
+      </motion.div>
+    ))}
+  </motion.div>
+</div>
+
     </div>
   );
 };
